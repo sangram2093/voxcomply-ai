@@ -1,0 +1,24 @@
+{
+  "branch_id": "B-01",
+  "record_ids": ["C-1042", "C-1047", "C-1048", "C-1051"],
+  "policies": {
+    "MISSING_CONSENT": {
+      "id": "SOP-KYC-04",
+      "version": "1.0",
+      "title": "Missing consent evidence",
+      "excerpt": "Consent evidence is required before closure. Route missing consent evidence to KYC Operations for follow-up.",
+      "default_priority": "MEDIUM",
+      "allowed_owners": ["KYC Operations"],
+      "synthetic": true
+    },
+    "EXPIRED_ADDRESS_PROOF": {
+      "id": "SOP-KYC-07",
+      "version": "1.0",
+      "title": "Expired address proof",
+      "excerpt": "Current address evidence is required before closure. Route expired address proof to Document Operations or to the Branch Supervisor when explicitly selected.",
+      "default_priority": "MEDIUM",
+      "allowed_owners": ["Document Operations", "Branch Supervisor"],
+      "synthetic": true
+    }
+  }
+}

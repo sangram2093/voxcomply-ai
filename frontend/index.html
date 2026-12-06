@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="A voice-first workspace for capturing, reviewing and recording synthetic document checks.">
+  <title>VoxComply AI | Compliance workspace</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <div><span class="brand-name">VoxComply <b>AI</b></span><span class="brand-team">RegNexus AI</span></div>
+      </div>
+      <div class="topbar-actions">
+        <span class="mode pill" id="mode"><i></i> Starting</span>
+        <button class="button header-button" id="new-check" type="button" disabled><span aria-hidden="true">＋</span> New check</button>
+      </div>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="masthead">
+      <div>
+        <p class="eyebrow masthead-kicker">OPERATIONS / COMPLIANCE</p>
+        <h1>Compliance workspace</h1>
+        <p class="tagline">Speak the check. Close the loop.</p>
+      </div>
+      <span class="synthetic-badge"><i></i> Synthetic data only</span>
+    </div>
+    <ol class="workflow" aria-label="Workflow stages" id="workflow">
+      <li><span aria-hidden="true">01</span>Voice</li>
+      <li><span aria-hidden="true">02</span>Evidence</li>
+      <li><span aria-hidden="true">03</span>Decision</li>
+      <li><span aria-hidden="true">04</span>Approval</li>
+      <li><span aria-hidden="true">05</span>Action</li>
+      <li><span aria-hidden="true">06</span>Audit</li>
+    </ol>
+    <div class="notice" id="notice" role="alert" hidden>
+      <span id="notice-text"></span><button class="link" id="dismiss-notice" type="button">Dismiss</button>
+    </div>
+    <div class="workspace-grid">
+      <section class="voice panel" aria-labelledby="conversation-title">
+        <div class="voice-head">
+          <div><h2 id="conversation-title">Voice conversation</h2><p>English, Hindi or Hinglish</p></div>
+          <span id="voice-status" class="voice-status" role="status">Standby</span>
+        </div>
+        <div class="voice-visual" aria-hidden="true">
+          <div class="waveform" id="waveform"></div>
+        </div>
+        <div class="voice-controls">
+          <button class="button voice-button" id="voice-button" type="button" disabled><span class="mic-icon" aria-hidden="true"></span><span id="voice-button-label">Start voice session</span></button>
+          <button class="link dark-link" id="text-only" type="button" hidden>Use text</button>
+          <p id="voice-hint">Connect to Gemini Live to start a conversation.</p>
+        </div>
+        <div id="transcript" class="transcript" role="log" aria-label="Conversation transcript" aria-live="polite" aria-relevant="additions">
+          <div id="transcript-empty" class="transcript-empty">
+            <div class="empty-icon" aria-hidden="true">≋</div>
+            <strong>Transcript</strong>
+            <p>Voice and example turns appear here.</p>
+          </div>
+        </div>
+        <form class="text-entry" id="text-form" hidden>
+          <label for="text-message" class="sr-only">Message the live agent</label>
+          <input id="text-message" placeholder="Type a correction or finding…" maxlength="500" autocomplete="off" required>
+          <button class="button secondary" type="submit">Send</button>
+        </form>
+        <div class="example">
+          <div><strong id="example-title">Golden scenario</strong><p id="example-description">Walk through the synthetic example.</p></div>
+          <button id="example-next" class="button secondary" type="button" disabled>Run example <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+      <section class="panel review" aria-labelledby="review-title">
+        <div class="section-head">
+          <div><p class="eyebrow">CUSTOMER DOCUMENT REVIEW</p><h2 id="review-title">Structured action plan</h2></div>
+          <span id="plan-status" class="pill plan-status" role="status">Draft</span>
+        </div>
+        <div class="metrics">
+          <div><span>Branch</span><strong id="branch">—</strong></div>
+          <div><span>Records reviewed</span><strong id="count">—</strong></div>
+          <div><span>Reported exceptions</span><strong id="exceptions">—</strong></div>
+        </div>
+        <div class="findings">
+          <div class="subhead"><h3>Exception findings</h3><button class="link" type="button" id="edit" disabled>Edit draft</button></div>
+          <div id="findings"></div>
+          <ul class="issues" id="issues" hidden></ul>
+        </div>
+        <div class="evidence">
+          <div class="subhead"><h3>Policy evidence</h3><span id="policy-count" class="muted">Synthetic SOPs</span></div>
+          <div class="policy-list" id="policies"></div>
+        </div>
+        <div class="approval-bar" id="approval-bar">
+          <div><strong id="revision">Awaiting findings</strong><p id="approval-hint">Capture the check to prepare a plan for review.</p></div>
+          <button class="button primary" type="button" id="approve" disabled>Approve &amp; Execute <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+      <section class="panel audit-panel" aria-labelledby="audit-title">
+        <div class="section-head">
+          <div><p class="eyebrow">ACTIVITY &amp; RECEIPTS</p><h2 id="audit-title">Audit timeline</h2></div>
+          <span class="pill storage" id="storage">Persistent workspace</span>
+        </div>
+        <div id="receipt" hidden></div>
+        <div id="tools" class="tool-line" hidden></div>
+        <div id="audit-empty" class="audit-empty">Draft revisions, approvals and committed actions will appear here.</div>
+        <ol id="audit-list" class="audit-list"></ol>
+      </section>
+    </div>
+    <footer>VoxComply AI <span aria-hidden="true">/</span> RegNexus AI <span class="footer-right">Build with Google Gemini 2026</span></footer>
+  </main>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="draft-form">
+      <div class="section-head"><div><h2 id="editor-title">Edit the check</h2><p class="muted" id="editor-revision"></p></div><button class="button secondary" type="button" id="close-editor">Close</button></div>
+      <div class="editor-body">
+        <div class="fields"><label>Branch<select id="edit-branch"></select></label><label>Records reviewed<input id="edit-count" type="number" min="1" max="500" placeholder="12"></label></div>
+        <div id="edit-findings"></div>
+        <button class="link" id="add-finding" type="button">+ Add exception</button>
+        <p class="form-error" id="editor-error" role="alert" hidden></p>
+      </div>
+      <div class="approval-bar"><span class="muted">Saving updates the draft for review.</span><button class="button primary" type="submit" id="save-draft">Save draft</button></div>
+    </form>
+  </dialog>
+  <dialog id="reset-dialog" aria-labelledby="reset-title">
+    <div class="section-head"><h2 id="reset-title">Start a new check?</h2></div>
+    <div class="editor-body"><p>The current check remains stored. This workspace will open a fresh draft.</p></div>
+    <div class="approval-bar"><button class="button secondary" id="cancel-reset" type="button">Cancel</button><button class="button primary" id="confirm-reset" type="button">Start new check</button></div>
+  </dialog>
+</body>
+</html>

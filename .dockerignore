@@ -1,0 +1,9 @@
+**
+!backend/
+!backend/*.py
+!frontend/
+!frontend/**
+!data/
+!data/fixtures.json
+!requirements.txt
+!Dockerfile

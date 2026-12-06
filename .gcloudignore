@@ -1,0 +1,12 @@
+**
+!Dockerfile
+!.dockerignore
+!requirements.txt
+!backend/
+!backend/*.py
+!frontend/
+!frontend/index.html
+!frontend/assets/
+!frontend/assets/*
+!data/
+!data/fixtures.json
