@@ -8,9 +8,15 @@
   <title>VoxComply AI | Compliance workspace</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/workspace.css">
   <script type="module" src="/assets/app.js"></script>
 </head>
 <body>
+  <aside class="rail" aria-label="Workspace navigation">
+    <a class="rail-mark" href="#" aria-label="VoxComply home">V<span>c</span></a>
+    <nav><a href="#review-title" class="rail-active"><span aria-hidden="true">▦</span><span>Workspace</span></a><a href="#audit-title"><span aria-hidden="true">≡</span><span>Audit trail</span></a></nav>
+    <div class="rail-team"><span>RN</span><small>RegNexus AI</small></div>
+  </aside>
   <header class="topbar">
     <div class="shell topbar-inner">
       <div class="brand">
@@ -19,7 +25,7 @@
       </div>
       <div class="topbar-actions">
         <span class="mode pill" id="mode"><i></i> Starting</span>
-        <button class="button header-button" id="new-check" type="button" disabled><span aria-hidden="true">＋</span> New check</button>
+        <button class="button header-button" id="new-check" type="button" disabled><span aria-hidden="true">+</span> New check</button>
       </div>
     </div>
   </header>
@@ -50,6 +56,8 @@
           <span id="voice-status" class="voice-status" role="status">Standby</span>
         </div>
         <div class="voice-visual" aria-hidden="true">
+          <div class="voice-orbit"><div class="orbit-inner"><span class="orbit-mark"><i></i><i></i><i></i><i></i><i></i></span></div></div>
+          <p class="voice-invitation">Your voice.<br>A complete workflow.</p>
           <div class="waveform" id="waveform"></div>
         </div>
         <div class="voice-controls">
@@ -59,9 +67,9 @@
         </div>
         <div id="transcript" class="transcript" role="log" aria-label="Conversation transcript" aria-live="polite" aria-relevant="additions">
           <div id="transcript-empty" class="transcript-empty">
-            <div class="empty-icon" aria-hidden="true">≋</div>
-            <strong>Transcript</strong>
-            <p>Voice and example turns appear here.</p>
+            <div class="empty-icon" aria-hidden="true">&#8779;</div>
+            <strong>Your conversation starts here</strong>
+            <p>Describe the branch, records reviewed and any exceptions.</p>
           </div>
         </div>
         <form class="text-entry" id="text-form" hidden>
@@ -71,12 +79,12 @@
         </form>
         <div class="example">
           <div><strong id="example-title">Golden scenario</strong><p id="example-description">Walk through the synthetic example.</p></div>
-          <button id="example-next" class="button secondary" type="button" disabled>Run example <span aria-hidden="true">→</span></button>
+          <button id="example-next" class="button secondary" type="button" disabled>Run example <span aria-hidden="true">&#8594;</span></button>
         </div>
       </section>
       <section class="panel review" aria-labelledby="review-title">
         <div class="section-head">
-          <div><p class="eyebrow">CUSTOMER DOCUMENT REVIEW</p><h2 id="review-title">Structured action plan</h2></div>
+          <div><p class="eyebrow">DOCUMENT REVIEW</p><h2 id="review-title">Structured action plan</h2></div>
           <span id="plan-status" class="pill plan-status" role="status">Draft</span>
         </div>
         <div class="metrics">
@@ -95,12 +103,12 @@
         </div>
         <div class="approval-bar" id="approval-bar">
           <div><strong id="revision">Awaiting findings</strong><p id="approval-hint">Capture the check to prepare a plan for review.</p></div>
-          <button class="button primary" type="button" id="approve" disabled>Approve &amp; Execute <span aria-hidden="true">→</span></button>
+          <button class="button primary" type="button" id="approve" disabled>Approve &amp; Execute <span aria-hidden="true">&#8594;</span></button>
         </div>
       </section>
       <section class="panel audit-panel" aria-labelledby="audit-title">
         <div class="section-head">
-          <div><p class="eyebrow">ACTIVITY &amp; RECEIPTS</p><h2 id="audit-title">Audit timeline</h2></div>
+          <div><p class="eyebrow">EXECUTION RECORD</p><h2 id="audit-title">Audit timeline</h2></div>
           <span class="pill storage" id="storage">Persistent workspace</span>
         </div>
         <div id="receipt" hidden></div>

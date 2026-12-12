@@ -2,7 +2,7 @@
 
 **Speak the check. Close the loop.** Team RegNexus AI built this synthetic document-review workspace for PS02, Voice-Driven Agentic Workflow Automation.
 
-[Open the prototype](https://voxcomply-207203293640.asia-south1.run.app/) · [Watch the 61-second demo](https://voxcomply-207203293640.asia-south1.run.app/assets/voxcomply-demo.mp4) · [Read the prototype deck](output/pdf/VoxComply-AI-Prototype.pdf)
+[Open the prototype](https://voxcomply-207203293640.asia-south1.run.app/) · [Watch the narrated demo](https://voxcomply-207203293640.asia-south1.run.app/assets/voxcomply-demo.mp4) · [Read the prototype deck](output/pdf/VoxComply-AI-Prototype.pdf)
 
 ## Try the check
 

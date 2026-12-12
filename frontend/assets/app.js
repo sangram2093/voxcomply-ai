@@ -72,6 +72,12 @@ function applyState(next) {
 
 function render() {
   const { draft, plan, revision, status, receipt, issues, demo_step: step } = state;
+  document.body.dataset.workflow = status.toLowerCase();
+  const emptyTranscript = $("transcript-empty");
+  emptyTranscript.querySelector("strong").textContent = receipt ? "This check is recorded" : "Your conversation starts here";
+  emptyTranscript.querySelector("p").textContent = receipt
+    ? "Review the case receipts and audit trail below."
+    : "Describe the branch, records reviewed and any exceptions.";
   $("branch").textContent = draft.branch_id || "—";
   $("count").textContent = draft.records_checked ?? "—";
   $("exceptions").textContent = revision ? draft.findings.length : "—";
@@ -87,7 +93,7 @@ function render() {
   $("example-next").disabled = busy || Boolean(voice) || Boolean(receipt) || step === 3 || (revision > 0 && step === 0);
   $("example-title").textContent = step ? "Golden scenario · Offline replay" : "Golden scenario";
   $("example-description").textContent = [
-    "Walk through the synthetic example.", "Correct the second record and escalate priority.",
+    "Try a synthetic check, correction and approval.", "Correct the second record and escalate priority.",
     "Revise the routing before final approval.", "Review revision 3 and approve to create cases.",
   ][step];
   $("example-next").textContent = ["Run example →", "Apply correction →", "Change owner →", "Replay complete"][step];
@@ -281,6 +287,7 @@ function meter(level) {
 
 function renderVoice() {
   const available = config.live && !state.receipt;
+  document.body.dataset.voice = voice?.ready ? "connected" : voice ? "connecting" : "idle";
   $("voice-button").disabled = !available && !voice;
   $("voice-button-label").textContent = voice ? "Stop session" : "Start voice session";
   $("text-only").hidden = !available || Boolean(voice);
