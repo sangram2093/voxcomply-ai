@@ -40,3 +40,5 @@ The revised soundtrack replaces the mixed operator/model track with editorial na
 All spoken lines have burned-in subtitles. A matching SRT file is included at frontend/assets/voxcomply-demo.srt. The narration was checked for silence below -38 dB lasting at least 1.5 seconds and returned no intervals. The backend test suite passed all 16 tests during this artifact revision.
 
 The corrected export runs 96.8 seconds at 1920x1080. Subtitles display complete narration phrases to avoid short orphaned words. The encoded track was checked over its entire length and specifically from 50 to 64 seconds, with no silent interval of 1.5 seconds at the -38 dB threshold. Its measured peak is -1.9 dB.
+
+Publication was verified on 13 December against Cloud Run revision voxcomply-00005-qc7. The anonymous public MP4 and SRT both returned HTTP 200 and matched the final local files byte for byte. Chrome decoded the public video at 1920x1080 with a duration of 96.8 seconds and successfully sought to and played through the 50-second point.
