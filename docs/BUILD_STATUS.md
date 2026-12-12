@@ -30,3 +30,13 @@ The competition email allows prototype updates through Sunday, 13 December. Its 
 The final live recording used synthetic Chirp 3 HD operator speech. Its corrected cases persisted as CASE-99E6D42A8D4448C8971639F64F22B34D, CASE-5BA776292BD14AC8907857190727F546 and CASE-D3AEE3601BEE4430B30F5E58DE494180. The edited video runs 86.3 seconds. The opening and closing narration are synthetic editorial narration. The central sequence is a real browser session with genuine Gemini responses. Connection setup is removed, and close-ups show the original recorded frames.
 
 Cloud Run revision voxcomply-00003-s2j was deployed on 12 December. A signed-out Chrome context opened the updated UI, completed the guided three-case workflow, approved execution and retained identical Firestore case IDs after refresh. The served stylesheet and MP4 matched the local files byte for byte. The public video decoder reported 1920x1080 and 86.32 seconds. The final audio track measured a -1.9 dB peak.
+
+## Narration and subtitle correction
+
+The demo was rewritten around the branch employee's problem, the manual follow-up steps, the VoxComply solution, the recorded workflow and the persisted result. One en-US-Studio-O female narrator describes the recorded live session throughout. SSML phonemes control the pronunciation of VoxComply and Gemini. Exact record IDs remain on screen, while the narration uses the record endings for clarity.
+
+The revised soundtrack replaces the mixed operator/model track with editorial narration. It is labeled as a narrated walkthrough of a recorded Gemini session. The source footage and persisted cases come from the previously verified live run. The edit follows the source sequence through capture, evidence, correction, routing, approval, execution, audit and refresh.
+
+All spoken lines have burned-in subtitles. A matching SRT file is included at frontend/assets/voxcomply-demo.srt. The narration was checked for silence below -38 dB lasting at least 1.5 seconds and returned no intervals. The backend test suite passed all 16 tests during this artifact revision.
+
+The corrected export runs 96.8 seconds at 1920x1080. Subtitles display complete narration phrases to avoid short orphaned words. The encoded track was checked over its entire length and specifically from 50 to 64 seconds, with no silent interval of 1.5 seconds at the -38 dB threshold. Its measured peak is -1.9 dB.

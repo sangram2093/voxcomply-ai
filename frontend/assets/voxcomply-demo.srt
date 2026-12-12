@@ -1,0 +1,67 @@
+1
+00:00:00,250 --> 00:00:05,000
+Imagine a branch employee checking customer documents. Three records need follow-up.
+
+2
+00:00:05,180 --> 00:00:09,955
+The employee must search policies, choose owners, retype the findings, and open cases.
+
+3
+00:00:10,135 --> 00:00:14,660
+That extra work can delay action and leave an incomplete record of what happened.
+
+4
+00:00:14,840 --> 00:00:20,290
+Meet VoxComply AI. It turns a spoken review into a structured plan with policy evidence.
+
+5
+00:00:20,470 --> 00:00:26,270
+The employee can correct the plan by voice, then approve the exact actions before anything is recorded.
+
+6
+00:00:26,450 --> 00:00:33,700
+Here is a recorded Gemini Live session using synthetic data. The employee reports twelve reviewed records and three exceptions.
+
+7
+00:00:33,880 --> 00:00:38,555
+Gemini captures the findings, while Google's Agent Development Kit prepares the draft.
+
+8
+00:00:38,735 --> 00:00:46,335
+Two records lack consent evidence. A third has expired address proof. Each finding shows its policy, priority, and proposed owner.
+
+9
+00:00:46,515 --> 00:00:51,665
+Now watch the correction. The employee interrupts the readback and replaces the second record.
+
+10
+00:00:51,845 --> 00:00:57,170
+Its ending changes from forty-seven to forty-eight. The requested priority changes to high.
+
+11
+00:00:57,350 --> 00:01:02,825
+Next, the address proof case is assigned to the branch supervisor. The plan moves to a new revision.
+
+12
+00:01:03,005 --> 00:01:09,505
+Every change requires fresh approval. The operator reviews the evidence and selects Approve and Execute.
+
+13
+00:01:09,685 --> 00:01:17,210
+The backend checks that approval matches this exact plan. It records the check and creates three assigned follow-up cases in one transaction.
+
+14
+00:01:17,390 --> 00:01:22,365
+The audit trail preserves the approval, owners, policy versions, and execution result.
+
+15
+00:01:22,545 --> 00:01:29,345
+After a refresh, the same case identifiers remain. The check is recorded, and the follow-up cases remain open.
+
+16
+00:01:29,525 --> 00:01:33,875
+From a spoken finding to an approved action, with a record of every step.
+
+17
+00:01:34,055 --> 00:01:36,530
+VoxComply AI. Speak the check. Close the loop.
