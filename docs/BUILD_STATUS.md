@@ -8,7 +8,7 @@
 | Browser golden path | The latest live Chrome recording uses synthetic Hinglish operator speech for capture, interruption, correction and owner routing, with genuine Gemini Live replies. Explicit UI approval creates three cases with the expected records, priorities and owners. The same case IDs survive refresh. Earlier English runs are documented below. |
 | Public deployment | A third run from a signed-out Chrome context on Cloud Run exercised the live audio correction and Hinglish routing change. It committed three Firestore cases and retained their IDs after reload. The public MP4 matched the local recording byte for byte and returned HTTP 206 for a seek request. |
 | Deterministic example | Offline inputs exercised the same workflow in SQLite. The corrected plan and three case IDs survived refresh. At 390px viewport width the document fit without horizontal scrolling. |
-| Published artifacts | The current demonstration runs 100.36 seconds at 1920x1080 with a Hinglish live conversation, English story and outcome narration, and speaker-labeled subtitles. The five-page PDF was refreshed on 13 December with the current UI, revision 4 and the latest case receipts. |
+| Published artifacts | The current demonstration runs 100.36 seconds at 1920x1080 with a Hinglish live conversation, English story and outcome narration, and speaker-labeled subtitles. The current twelve-slide PDF follows the supplied official template's section order and uses the current UI, revision 4 and the latest case receipts. |
 | Scope of evaluation | A hardware microphone with a human speaker, Hindi-only accuracy, background noise, long-term load and comparative business time savings remain unmeasured. |
 
 ## Recorded scenario
@@ -66,8 +66,29 @@ The Hinglish export runs 100.36 seconds at 1920x1080. The employee interruption 
 
 Cloud Run revision voxcomply-00007-b4g serves the Hinglish demonstration. The clean public MP4 URL returned HTTP 200 and matched the local export byte for byte. Its SRT also matched and contained the Hinglish correction. An anonymous Chrome context decoded 1920x1080 at 100.36 seconds and sought to and played the interruption at 45 seconds. The encoded microphone and Gemini samples matched the fresh captured streams at correlations of 0.999 and 0.997.
 
-## Submission PDF refresh, 13 December
+## Initial submission PDF refresh, 13 December
 
 `output/pdf/VoxComply-AI-Prototype.pdf` retains the original five-page structure and cover content, with colors aligned to the evergreen and sage workspace. The review slide now uses the actual latest Hinglish session screenshot, including revision 4, policy evidence and the approval control. The workflow and verification slides describe spoken correction and owner routing. A receipt screenshot shows the three cases from that session after refresh. The final slide includes clickable links to the public prototype, the clean canonical demo URL and the source repository.
 
 All five pages were rendered with Poppler and visually inspected. Text remains within the page bounds, the three PDF link annotations contain the intended URLs, and no replacement characters or stale typed-routing claim remain. The final PDF is 212,326 bytes, below the submission's 5 MB limit. The original local PowerPoint source and implementation handoff were preserved. All 16 backend tests passed during this PDF update.
+
+## Official template alignment, 13 December
+
+The five-slide summary has been superseded by a twelve-slide PDF at the same output path. The supplied Build with Google Gemini idea submission template contains twelve slides and marks UI mockups and estimated implementation cost as optional. The current PDF includes both optional sections. It reuses the template's supplied cover, body branding and closing artwork, with new native PDF text and diagrams. It follows the section order below.
+
+| Template section | Current PDF content |
+| --- | --- |
+| 1. Team and problem statement | RegNexus AI, team leader Sangram Jadhav and PS02 |
+| 2. Brief about the idea | Branch review problem and the implemented voice-to-case workflow |
+| 3. Opportunity and USP | Live correction, policy evidence and approval control, without unverified competitor claims |
+| 4. Features | Implemented voice, Hinglish, findings, policy evidence, approval and receipts |
+| 5. Process/use-case diagram | Six-step flow from spoken report through approval to audit and refresh |
+| 6. UI mockups, optional | Actual current UI screenshot from revision 4 of the Hinglish session |
+| 7. Architecture diagram | Browser, Cloud Run/FastAPI, ADK, Gemini Live, deterministic workflow and Firestore |
+| 8. Technologies | The deployed stack, replacing the earlier proposed React/Firebase design |
+| 9. Gemini Enterprise and agent design | The four actual agent tools and the trusted UI approval boundary |
+| 10. Estimated cost, optional | The $100 prototype budget target, usage controls and explicit estimation limits |
+| 11. Hackathon requirements | Recorded results, case receipts, evaluation limits and working submission links |
+| 12. Closing | Supplied thank-you artwork with app, Hinglish video and repository links |
+
+All twelve slides were rendered with Poppler and inspected individually. Diagram connectors were checked visually, including the direct UI approval route. Native PDF text fits within each page without text overlap. The six link annotations point to the intended three public destinations, and the video links use the clean canonical URL. The final PDF is 934,850 bytes, below the 5 MB upload limit. All 16 backend tests passed. The original template, private source PowerPoint and implementation handoff remain unchanged.
