@@ -52,3 +52,14 @@ The audio is reconstructed from the saved 16 kHz microphone and 24 kHz model PCM
 In the revised edit, Gemini's first readback begins around 48.9 seconds. The employee correction begins around 51.2 seconds, and Gemini's later readback follows the typed routing change around 68.5 seconds. The final duration is approximately 110.8 seconds. Speaker-labeled burned-in subtitles and a matching SRT accompany the narrator, employee and Gemini. The synthetic employee voice is identified on screen. The original conversation plays on its own. The backend suite passed all 16 tests during this edit.
 
 Cloud Run revision voxcomply-00006-9sd serves the restored-voice export. Anonymous downloads of the video and SRT matched the local files byte for byte. Chrome sought to and played the interruption section at 51 seconds and reported a duration of 110.8 seconds. The encoded Gemini and employee samples correlated with their captured source tracks at 0.998 and 0.999 respectively. The final audio peak measured -1.6 dB.
+
+
+## Hinglish demonstration
+
+A new Gemini Live session was recorded with synthetic hi-IN-Chirp3-HD-Kore employee speech. The employee reports the branch review in Hinglish, interrupts the agent to replace C-1047 with C-1048 and request HIGH priority, and then gives the Branch Supervisor routing instruction by voice. Gemini's captured replies use Hinglish, including “Aapke liye plan taiyaar hai” and “Plans update kar diye gaye hain.”
+
+The deterministic policy validator rejected an incorrect initial owner for the address-proof finding. Gemini revised it to Document Operations before the final user-requested Branch Supervisor routing. Explicit UI approval created three Firestore cases. The same IDs remained after refresh.
+
+The final cases from the run are CASE-D6CE7AE65E904410A5C27DC270967909, CASE-FC52E4B089EB4D358C5C4FA45777A3C3 and CASE-48E7ACED4A9E4655BCB0956248B1E125. The demo edit uses the timestamped microphone and Gemini PCM streams with their original interruption timing. A silent processing interval before the first model readback is shortened. The opening and outcome narration are in English. The conversation subtitles are Romanized Hinglish and name each speaker. All 16 backend tests passed during this revision.
+
+The Hinglish export runs 100.36 seconds at 1920x1080. The employee interruption occurs around 45.3 seconds. The encoded video decodes completely, its measured audio peak is -1.8 dB, and the full soundtrack contains no interval below -38 dB lasting four seconds or longer. The final model acknowledgment ends at a complete “Updated plan ready hai” phrase before the narrated approval section.

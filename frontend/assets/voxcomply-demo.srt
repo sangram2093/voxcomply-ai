@@ -7,89 +7,73 @@ Narrator · Imagine a branch employee checking customer documents. Three records
 Narrator · The employee must search policies, choose owners, retype the findings, and open cases.
 
 3
-00:00:09,825 --> 00:00:14,350
-Narrator · That extra work can delay action and leave an incomplete record of what happened.
-
-4
-00:00:14,500 --> 00:00:19,950
+00:00:09,825 --> 00:00:15,275
 Narrator · Meet VoxComply AI. It turns a spoken review into a structured plan with policy evidence.
 
-5
-00:00:20,100 --> 00:00:25,900
+4
+00:00:15,425 --> 00:00:21,225
 Narrator · The employee can correct the plan by voice, then approve the exact actions before anything is recorded.
 
-6
-00:00:26,050 --> 00:00:32,850
+5
+00:00:21,375 --> 00:00:28,175
 Narrator · Listen to the employee and Gemini. The employee will interrupt the readback to correct the record and its priority.
 
+6
+00:00:28,175 --> 00:00:32,675
+Employee · Mujhse Hinglish mein reply kijiye. Aaj maine branch B-01 ke 12 records check kiye.
+
 7
-00:00:32,850 --> 00:00:37,150
-Employee · At branch B-01, I reviewed twelve records.
+00:00:32,675 --> 00:00:37,975
+Employee · C-1042 aur C-1047 mein consent evidence missing hai.
 
 8
-00:00:37,150 --> 00:00:41,900
-Employee · C-1042 and C-1047 are missing consent evidence.
+00:00:37,975 --> 00:00:42,695
+Employee · C-1051 ka address proof expire ho gaya hai. Plan bana dijiye.
 
 9
-00:00:41,900 --> 00:00:46,150
-Employee · C-1051 has expired address proof. Please prepare the plan.
+00:00:43,495 --> 00:00:45,307
+Gemini · Aapke liye plan taiyaar hai. Records C-1042…
 
 10
-00:00:46,150 --> 00:00:48,900
-[Gemini is preparing the policy-grounded plan.]
+00:00:45,307 --> 00:00:49,307
+Employee · Ek correction hai. C-1047 nahi, C-1048 hai.
 
 11
-00:00:48,940 --> 00:00:51,470
-Gemini · The plan for Branch B-01 is ready. Records…
+00:00:49,307 --> 00:00:52,867
+Employee · Is second consent issue ki priority HIGH kar dijiye.
 
 12
-00:00:51,200 --> 00:00:55,700
-Employee · Correction. Replace C-1047 with C-1048.
+00:00:55,948 --> 00:00:57,620
+Gemini · Plans update kar diye gaye hain. Records C-1042…
 
 13
-00:00:55,700 --> 00:01:00,100
-Employee · Make that second consent issue HIGH priority.
+00:00:57,620 --> 00:01:03,660
+Employee · Aur address proof wala case Branch Supervisor ko assign kar dijiye. Updated plan mujhe Hinglish mein bata dijiye.
 
 14
-00:01:00,100 --> 00:01:01,250
-[Gemini updates the plan.]
+00:01:05,542 --> 00:01:06,804
+Gemini · Updated plan ready hai.
 
 15
-00:01:01,280 --> 00:01:02,850
-Gemini · The plan is updated. Records C-1042 and…
-
-16
-00:01:02,850 --> 00:01:08,325
-Narrator · Next, the address proof case is assigned to the branch supervisor. The plan moves to a new revision.
-
-17
-00:01:08,535 --> 00:01:12,455
-Gemini · Records C-1042 and C-1048 have missing consent, routed to KYC Operations.
-
-18
-00:01:12,475 --> 00:01:17,275
-Gemini · Record C-1051 has expired address proof, routed to the Branch Supervisor.
-
-19
-00:01:17,275 --> 00:01:23,775
+00:01:06,804 --> 00:01:13,304
 Narrator · Every change requires fresh approval. The operator reviews the evidence and selects Approve and Execute.
 
-20
-00:01:23,925 --> 00:01:31,450
+16
+00:01:13,454 --> 00:01:20,979
 Narrator · The backend checks that approval matches this exact plan. It records the check and creates three assigned follow-up cases in one transaction.
 
-21
-00:01:31,600 --> 00:01:36,575
+17
+00:01:21,129 --> 00:01:26,104
 Narrator · The audit trail preserves the approval, owners, policy versions, and execution result.
 
-22
-00:01:36,725 --> 00:01:43,525
+18
+00:01:26,254 --> 00:01:33,054
 Narrator · After a refresh, the same case identifiers remain. The check is recorded, and the follow-up cases remain open.
 
-23
-00:01:43,675 --> 00:01:48,025
+19
+00:01:33,204 --> 00:01:37,554
 Narrator · From a spoken finding to an approved action, with a record of every step.
 
-24
-00:01:48,175 --> 00:01:50,650
+20
+00:01:37,704 --> 00:01:40,179
 Narrator · VoxComply AI. Speak the check. Close the loop.
