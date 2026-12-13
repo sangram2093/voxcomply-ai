@@ -42,3 +42,11 @@ All spoken lines have burned-in subtitles. A matching SRT file is included at fr
 The corrected export runs 96.8 seconds at 1920x1080. Subtitles display complete narration phrases to avoid short orphaned words. The encoded track was checked over its entire length and specifically from 50 to 64 seconds, with no silent interval of 1.5 seconds at the -38 dB threshold. Its measured peak is -1.9 dB.
 
 Publication was verified on 13 December against Cloud Run revision voxcomply-00005-qc7. The anonymous public MP4 and SRT both returned HTTP 200 and matched the final local files byte for byte. Chrome decoded the public video at 1920x1080 with a duration of 96.8 seconds and successfully sought to and played through the 50-second point.
+
+## Restored live conversation
+
+The video edit restores the synthetic employee microphone track and the genuine Gemini Live output from the verified 12 December session. The story introduction uses Studio-O narration. During the central demonstration, the employee and Gemini audio run with the original capture timing. The employee interrupts the model readback and corrects the record and priority. The typed owner-routing instruction has its own labeled bridge, followed by the genuine Gemini response.
+
+The audio is reconstructed from the saved 16 kHz microphone and 24 kHz model PCM streams. Both streams were timestamped during the recording. The interruption and correction preserve their original overlap. The earlier browser MediaRecorder mix was shorter than the source video, so the PCM recordings provide the complete conversation.
+
+In the revised edit, Gemini's first readback begins around 48.9 seconds. The employee correction begins around 51.2 seconds, and Gemini's later readback follows the typed routing change around 68.5 seconds. The final duration is approximately 110.8 seconds. Speaker-labeled burned-in subtitles and a matching SRT accompany the narrator, employee and Gemini. The synthetic employee voice is identified on screen. The original conversation plays on its own. The backend suite passed all 16 tests during this edit.
