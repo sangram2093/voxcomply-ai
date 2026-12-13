@@ -1,21 +1,21 @@
-# Build status — 12 December 2026
+# Build status — 13 December 2026
 
 | Check | Observed result |
 | --- | --- |
 | Automated suite | 16 tests passed using Python 3.12.7. `python -m pip check` reported no broken requirements. |
 | Local persistence | SQLite checks cover rollback after a simulated failure, parallel retries, session isolation, stale/expired approval and refresh after reopening the database. |
 | Google Cloud | Gemini 3.8 Live and native Firestore in asia-south1. Cloud Run serves the frontend and FastAPI backend. |
-| Browser golden path | Two completed live Chrome runs used synthetic English operator audio and a typed Hinglish routing change. The browser received genuine Gemini audio and interruption events. Three cases matched the expected IDs, priorities and owners, and the same case IDs survived refresh. |
+| Browser golden path | The latest live Chrome recording uses synthetic Hinglish operator speech for capture, interruption, correction and owner routing, with genuine Gemini Live replies. Explicit UI approval creates three cases with the expected records, priorities and owners. The same case IDs survive refresh. Earlier English runs are documented below. |
 | Public deployment | A third run from a signed-out Chrome context on Cloud Run exercised the live audio correction and Hinglish routing change. It committed three Firestore cases and retained their IDs after reload. The public MP4 matched the local recording byte for byte and returned HTTP 206 for a seek request. |
 | Deterministic example | Offline inputs exercised the same workflow in SQLite. The corrected plan and three case IDs survived refresh. At 390px viewport width the document fit without horizontal scrolling. |
-| Published artifacts | The original release included a 61.32-second demonstration and a five-page PDF. The 12 December video revision uses 1080p framing, narrated opening and closing, chapter captions and close-ups of a fresh live recording. |
+| Published artifacts | The current demonstration runs 100.36 seconds at 1920x1080 with a Hinglish live conversation, English story and outcome narration, and speaker-labeled subtitles. The five-page PDF was refreshed on 13 December with the current UI, revision 4 and the latest case receipts. |
 | Scope of evaluation | A hardware microphone with a human speaker, Hindi-only accuracy, background noise, long-term load and comparative business time savings remain unmeasured. |
 
 ## Recorded scenario
 
 The first two consent findings route to KYC Operations under synthetic SOP-KYC-04 v1.0. The operator replaces C-1047 with C-1048 and requests HIGH priority. C-1051 routes to the Branch Supervisor under SOP-KYC-07 v1.0. The backend binds approval to the session, plan ID, revision and SHA-256 content hash. A changed draft invalidates that approval. The stored check describes 12 records reviewed and three reported exceptions.
 
-Reproduce the assertions with `python -m pytest -q`. For live evaluation, follow the spoken and typed turns in README.md in a fresh workspace. Inspect the persisted receipt after refresh. The source demo isolates the database in an ignored runtime folder for SQLite or the configured Firestore project for cloud sessions.
+Reproduce the assertions with `python -m pytest -q`. For live evaluation, follow the spoken turns in README.md in a fresh workspace. Inspect the persisted receipt after refresh. The source demo isolates the database in an ignored runtime folder for SQLite or the configured Firestore project for cloud sessions.
 
 ## Presentation update, 12 December
 
@@ -65,3 +65,9 @@ The final cases from the run are CASE-D6CE7AE65E904410A5C27DC270967909, CASE-FC5
 The Hinglish export runs 100.36 seconds at 1920x1080. The employee interruption occurs around 45.3 seconds. The encoded video decodes completely, its measured audio peak is -1.8 dB, and the full soundtrack contains no interval below -38 dB lasting four seconds or longer. The final model acknowledgment ends at a complete “Updated plan ready hai” phrase before the narrated approval section.
 
 Cloud Run revision voxcomply-00007-b4g serves the Hinglish demonstration. The clean public MP4 URL returned HTTP 200 and matched the local export byte for byte. Its SRT also matched and contained the Hinglish correction. An anonymous Chrome context decoded 1920x1080 at 100.36 seconds and sought to and played the interruption at 45 seconds. The encoded microphone and Gemini samples matched the fresh captured streams at correlations of 0.999 and 0.997.
+
+## Submission PDF refresh, 13 December
+
+`output/pdf/VoxComply-AI-Prototype.pdf` retains the original five-page structure and cover content, with colors aligned to the evergreen and sage workspace. The review slide now uses the actual latest Hinglish session screenshot, including revision 4, policy evidence and the approval control. The workflow and verification slides describe spoken correction and owner routing. A receipt screenshot shows the three cases from that session after refresh. The final slide includes clickable links to the public prototype, the clean canonical demo URL and the source repository.
+
+All five pages were rendered with Poppler and visually inspected. Text remains within the page bounds, the three PDF link annotations contain the intended URLs, and no replacement characters or stale typed-routing claim remain. The final PDF is 212,326 bytes, below the submission's 5 MB limit. The original local PowerPoint source and implementation handoff were preserved. All 16 backend tests passed during this PDF update.
